@@ -1,4 +1,4 @@
-# Truto's SuperAI Toolset for Langchain.js
+# Truto Toolset for LangChain.js
 
 A powerful toolset for integrating Truto's Proxy APIs with Langchain.js applications. This package provides all the Proxy APIs configured to be used as a tool on Truto as tools to Langchain. Read more about configuring tools on Truto [here](https://truto.one/docs/guides/tools/overview).
 

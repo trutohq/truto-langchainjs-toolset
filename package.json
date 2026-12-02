@@ -4,8 +4,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.1.8",
-  "description": "SuperAI toolset for TypeScript. Works in Langchain.js.",
+  "version": "0.1.9",
+  "description": "LangChain.js tools for Truto: give an AI agent tools over your customers' connected SaaS accounts through Truto's Proxy APIs.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trutohq/truto-langchainjs-toolset.git"
