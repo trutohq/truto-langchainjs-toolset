@@ -1,6 +1,11 @@
 import { DynamicStructuredTool, tool } from '@langchain/core/tools'
 import TrutoApi from '@truto/truto-ts-sdk'
 import { each, keys, pick } from 'lodash-es'
+import { version } from '../package.json'
+
+// Sent after the SDK's own name, so Truto's logs tell this toolset's calls
+// apart from plain SDK calls.
+const USER_AGENT_SUFFIX = `langchain-toolset/${version}`
 
 export const getPropertiesBySchema = (
   body: Record<string, any>,
@@ -26,6 +31,7 @@ export async function getTools(
   const trutoApi = new TrutoApi({
     baseUrl: config.truto.baseUrl,
     token: config.truto.token,
+    userAgentSuffix: USER_AGENT_SUFFIX,
   })
 
   const availableTools = await trutoApi.integratedAccount.tools(
