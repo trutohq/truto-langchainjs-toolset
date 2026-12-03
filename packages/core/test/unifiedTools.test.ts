@@ -100,6 +100,7 @@ describe('the pinned account', () => {
     { 'integrated_account_id[]': OTHER_ACCOUNT },
     { integrated_account_id: OTHER_ACCOUNT },
     { integrated_account_id: { 0: OTHER_ACCOUNT } },
+    { '': { integrated_account_id: OTHER_ACCOUNT } },
   ])('refuses a query that names the account: %p', async query => {
     expect((await listContacts({ query })).error).toBe('INVALID_ARGUMENTS')
     expect(server.seen).toHaveLength(1) // only tools/list

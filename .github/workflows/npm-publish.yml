@@ -45,13 +45,19 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn build
       - name: Publish packages whose version is new
+        # One failed publish doesn't stop the others; the step fails at the end.
         run: |
+          failed=""
           for dir in packages/langchain packages/ai-sdk packages/mastra packages/openai-agents; do
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then
               echo "$name@$version is already on npm"
-            else
-              (cd "$dir" && npm publish)
+            elif ! (cd "$dir" && npm publish); then
+              failed="$failed $name@$version"
             fi
           done
+          if [ -n "$failed" ]; then
+            echo "Failed to publish:$failed"
+            exit 1
+          fi

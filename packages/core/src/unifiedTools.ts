@@ -149,17 +149,19 @@ export async function getUnifiedToolDefinitions(
 
 function checkQuery(query: unknown): string | undefined {
   if (!query || typeof query !== 'object' || Array.isArray(query)) return
-  let keys = 0
+  // Keys as Truto sends them: a nested object becomes `key[inner]`.
+  const keys: string[] = []
   for (const [key, value] of Object.entries(query)) {
-    if (ACCOUNT_KEY.test(key)) {
-      return 'query must not set integrated_account_id: the account is fixed'
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      for (const inner of Object.keys(value)) keys.push(`${key}[${inner}]`)
+    } else {
+      keys.push(key)
     }
-    keys +=
-      value && typeof value === 'object' && !Array.isArray(value)
-        ? Object.keys(value).length
-        : 1
   }
-  if (keys > MAX_QUERY_KEYS) {
+  if (keys.some(key => ACCOUNT_KEY.test(key))) {
+    return 'query must not set integrated_account_id: the account is fixed'
+  }
+  if (keys.length > MAX_QUERY_KEYS) {
     return `query can have at most ${MAX_QUERY_KEYS} parameters`
   }
 }

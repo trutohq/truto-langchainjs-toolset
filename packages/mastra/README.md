@@ -70,7 +70,7 @@ The tools call Truto's [Platform MCP server](https://truto.one/docs/guides/assis
 
 ## Requirements
 
-- Node.js 22.12 or later
+- Node.js 22.13 or later
 - A Truto API token and a connected account (integrated account) ID
 
 ## License

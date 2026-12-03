@@ -41,7 +41,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "peerDependencies": {
     "@mastra/core": "^1.87.0"

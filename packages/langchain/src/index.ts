@@ -150,6 +150,7 @@ export {
   getUnifiedTools,
   UNIFIED_TOOL_NAMES,
   type UnifiedToolName,
+  type UnifiedToolsConfig,
 } from './unified'
 
 export default getTools
