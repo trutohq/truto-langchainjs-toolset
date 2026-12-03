@@ -1,15 +1,35 @@
-# This workflow will run tests using node and then publish a package to GitHub Packages when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+# Tests every pull request and push to main. On main, it then publishes each
+# package whose version is not on npm yet, through npm trusted publishing.
 
 name: Node.js Package
 
 on:
+  pull_request:
   push:
     branches:
       - main
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: yarn install --frozen-lockfile
+      - run: yarn run check
+      - run: yarn test
+      - run: yarn build
+
   publish-npm:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,6 +42,16 @@ jobs:
           registry-url: https://registry.npmjs.org/
       - name: Update npm (trusted publishing needs npm 11.5.1+)
         run: npm install -g npm@latest
-      - run: yarn install
+      - run: yarn install --frozen-lockfile
       - run: yarn build
-      - run: npm publish
+      - name: Publish packages whose version is new
+        run: |
+          for dir in packages/langchain packages/ai-sdk packages/mastra packages/openai-agents; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm"
+            else
+              (cd "$dir" && npm publish)
+            fi
+          done

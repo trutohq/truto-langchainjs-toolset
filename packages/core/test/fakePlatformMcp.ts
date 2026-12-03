@@ -190,3 +190,25 @@ export function createFakePlatformMcp() {
     },
   }
 }
+
+export const BASE_URL = 'https://api.truto.test'
+export const ACCOUNT = 'account-1'
+export const OTHER_ACCOUNT = '11111111-1111-4111-8111-111111111111'
+
+// For a test file: swaps the global `fetch` for the fake server while the
+// file runs, and resets the server before each test.
+export function useFakePlatformMcp() {
+  const server = createFakePlatformMcp()
+  const realFetch = globalThis.fetch
+  beforeAll(() => {
+    globalThis.fetch = server.fetch
+  })
+  afterAll(() => {
+    globalThis.fetch = realFetch
+  })
+  beforeEach(() => {
+    server.setMode('ok')
+    server.seen.length = 0
+  })
+  return server
+}

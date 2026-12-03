@@ -1,7 +1,8 @@
-import type {
-  JsonSchema,
-  McpToolResult,
-  PlatformMcpClient,
+import {
+  createPlatformMcpClient,
+  type JsonSchema,
+  type McpToolResult,
+  type PlatformMcpClient,
 } from './platformMcp'
 
 // The Platform MCP tools that call Truto's unified APIs. Each takes the
@@ -47,10 +48,47 @@ export type UnifiedTool = {
   name: UnifiedToolName
   description: string
   inputSchema: JsonSchema
-  // Returns the tool's result as text (JSON). Errors the tool reports (a bad
-  // argument, the app's API error) come back as text too, so the model can
-  // act on them; a request that fails outright throws a PlatformMcpError.
+  // Returns the tool's result as text (JSON) and never throws: errors (a bad
+  // argument, the app's API error, a failed request) come back as text too,
+  // so the agent loop keeps going and the model can act on them.
   run(args: Record<string, unknown>): Promise<string>
+}
+
+// What every framework package takes as its config.
+export type UnifiedToolsConfig = {
+  // Pin the unified model (for example 'crm'), so the model only picks the
+  // resource.
+  unifiedModel?: string
+  // Only these tools. list_unified_records and get_unified_record when left
+  // out.
+  tools?: UnifiedToolName[]
+  truto: {
+    baseUrl?: string
+    token: string
+  }
+}
+
+// Connects to Truto's Platform MCP server as `client` (the package's name
+// and version, sent in the User-Agent so Truto can count each package's
+// calls) and returns the unified tools for one connected account.
+export function loadUnifiedTools(
+  integratedAccountId: string,
+  config: UnifiedToolsConfig,
+  client: { name: string; version: string }
+): Promise<UnifiedTool[]> {
+  return getUnifiedToolDefinitions(
+    createPlatformMcpClient({
+      baseUrl: config.truto.baseUrl,
+      token: config.truto.token,
+      clientName: client.name,
+      clientVersion: client.version,
+    }),
+    {
+      integratedAccountId,
+      unifiedModel: config.unifiedModel,
+      tools: config.tools,
+    }
+  )
 }
 
 export async function getUnifiedToolDefinitions(
@@ -95,9 +133,16 @@ export async function getUnifiedToolDefinitions(
       if (invalid) {
         return JSON.stringify({ error: 'INVALID_ARGUMENTS', message: invalid })
       }
-      return resultText(
-        await client.callTool(tool.name, { ...args, ...pinned })
-      )
+      try {
+        return resultText(
+          await client.callTool(tool.name, { ...args, ...pinned })
+        )
+      } catch (error) {
+        return JSON.stringify({
+          error: 'TOOL_FAILED',
+          message: error instanceof Error ? error.message : String(error),
+        })
+      }
     },
   }))
 }

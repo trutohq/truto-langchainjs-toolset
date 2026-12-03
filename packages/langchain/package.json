@@ -1,0 +1,63 @@
+{
+  "name": "@truto/langchain-toolset",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.2.0",
+  "description": "LangChain.js tools for Truto: give an AI agent tools over your customers' connected SaaS accounts through Truto's Proxy and unified APIs.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trutohq/truto-langchainjs-toolset.git",
+    "directory": "packages/langchain"
+  },
+  "source": "src/index.ts",
+  "main": "dist/main.cjs",
+  "module": "dist/module.js",
+  "types": "dist/types.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types.d.ts",
+        "default": "./dist/module.js"
+      },
+      "require": {
+        "types": "./dist/types.d.cts",
+        "default": "./dist/main.cjs"
+      }
+    }
+  },
+  "targets": {
+    "main": {
+      "includeNodeModules": [
+        "lodash-es"
+      ],
+      "isLibrary": true
+    },
+    "module": {
+      "includeNodeModules": [
+        "lodash-es"
+      ],
+      "isLibrary": true
+    }
+  },
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "0.3.80",
+    "@truto/truto-ts-sdk": "2.3.0",
+    "lodash-es": "4.18.1"
+  },
+  "devDependencies": {
+    "@langchain/openai": "0.4.4",
+    "ora": "8.2.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && parcel build && cp dist/types.d.ts dist/types.d.cts",
+    "dev": "parcel watch",
+    "prepublishOnly": "yarn build"
+  }
+}
