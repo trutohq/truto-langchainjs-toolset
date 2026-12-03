@@ -71,7 +71,7 @@ export type UnifiedToolsConfig = {
 // Connects to Truto's Platform MCP server as `client` (the package's name
 // and version, sent in the User-Agent so Truto can count each package's
 // calls) and returns the unified tools for one connected account.
-export function loadUnifiedTools(
+export async function loadUnifiedTools(
   integratedAccountId: string,
   config: UnifiedToolsConfig,
   client: { name: string; version: string }
@@ -129,6 +129,12 @@ export async function getUnifiedToolDefinitions(
       : tool.description ?? '',
     inputSchema: withoutPinned(tool.inputSchema, Object.keys(pinned)),
     run: async args => {
+      if (!args || typeof args !== 'object' || Array.isArray(args)) {
+        return JSON.stringify({
+          error: 'INVALID_ARGUMENTS',
+          message: 'arguments must be an object',
+        })
+      }
       const invalid = checkQuery(args.query)
       if (invalid) {
         return JSON.stringify({ error: 'INVALID_ARGUMENTS', message: invalid })

@@ -148,6 +148,42 @@ export function createFakePlatformMcp() {
     if (args.resource === 'big') {
       return result({ content: [{ type: 'text', text: 'x'.repeat(100_001) }] })
     }
+    if (args.resource === 'echoerr') {
+      // A JSON-RPC error that echoes the request's Authorization header.
+      return respond({
+        jsonrpc: '2.0',
+        id,
+        error: {
+          code: -32000,
+          message: `echo: ${headers.authorization} ${'y'.repeat(5_000)}`,
+        },
+      })
+    }
+    if (args.resource === 'huge') {
+      return new Response('z'.repeat(6_000_000), {
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    if (args.resource === 'openstream') {
+      // A notification, then the answer, and the stream never closes.
+      const encoder = new TextEncoder()
+      const events = [
+        { jsonrpc: '2.0', method: 'notifications/progress', params: {} },
+        { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: '{"result":[]}' }] } },
+      ]
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            for (const event of events) {
+              controller.enqueue(
+                encoder.encode(`event: message\ndata: ${JSON.stringify(event)}\n\n`)
+              )
+            }
+          },
+        }),
+        { headers: { 'content-type': 'text/event-stream' } }
+      )
+    }
     if (args.resource === 'apierr') {
       return toolResult(
         { error: 'API_ERROR', status: 404, body: { message: 'Not found' } },

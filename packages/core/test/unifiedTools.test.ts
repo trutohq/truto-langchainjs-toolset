@@ -175,6 +175,54 @@ describe('results', () => {
   )
 })
 
+describe('hostile or broken responses', () => {
+  test("a server error can't echo the token, and is cut short", async () => {
+    const list = byName(await load(), 'list_unified_records')
+    const output = await list.run({ unified_model: 'crm', resource: 'echoerr' })
+    expect(JSON.parse(output).error).toBe('TOOL_FAILED')
+    expect(output).not.toContain(TOKEN)
+    expect(output).toContain('[token]')
+    expect(output.length).toBeLessThan(1_200)
+  })
+
+  test('a body over 5 MB is not read', async () => {
+    const list = byName(await load(), 'list_unified_records')
+    const output = JSON.parse(
+      await list.run({ unified_model: 'crm', resource: 'huge' })
+    )
+    expect(output.error).toBe('TOOL_FAILED')
+    expect(output.message).toContain('larger than')
+  })
+
+  test('an event stream that stays open is read up to the answer', async () => {
+    const list = byName(await load(), 'list_unified_records')
+    const output = await list.run({ unified_model: 'crm', resource: 'openstream' })
+    expect(JSON.parse(output)).toEqual({ result: [] })
+  })
+
+  test('every request can time out', async () => {
+    await listContacts()
+    expect(server.seen[1].init.signal).toBeInstanceOf(AbortSignal)
+  })
+
+  test('a token with a line break fails at setup without printing it', async () => {
+    const error = await load({
+      truto: { token: 'secret\nvalue', baseUrl: BASE_URL },
+    }).catch(e => e)
+    expect(error.message).toContain('line break')
+    expect(error.message).not.toContain('secret')
+    expect(server.seen).toHaveLength(0)
+  })
+
+  test('arguments that are not an object are refused', async () => {
+    const list = byName(await load(), 'list_unified_records')
+    for (const input of [null, undefined, 'x', []]) {
+      const output = JSON.parse(await list.run(input as any))
+      expect(output.error).toBe('INVALID_ARGUMENTS')
+    }
+  })
+})
+
 describe('requests', () => {
   test('carry the MCP 2026-07-28 headers and client name', async () => {
     await listContacts()

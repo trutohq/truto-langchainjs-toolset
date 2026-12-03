@@ -1,5 +1,9 @@
 # Tests every pull request and push to main. On main, it then publishes each
 # package whose version is not on npm yet, through npm trusted publishing.
+#
+# Only the publish job can get a publish token, and it runs no dependency
+# code: it installs nothing and publishes the test job's build with
+# --ignore-scripts. Actions are pinned by commit.
 
 name: Node.js Package
 
@@ -15,17 +19,24 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
       - run: yarn install --frozen-lockfile
       - run: yarn run check
       - run: yarn test
       - run: yarn build
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: packages/*/dist
+          if-no-files-found: error
+          retention-days: 1
 
   publish-npm:
     needs: test
@@ -35,15 +46,17 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org/
-      - name: Update npm (trusted publishing needs npm 11.5.1+)
-        run: npm install -g npm@latest
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
+      - name: Install npm 11 (trusted publishing needs npm 11.5.1+)
+        run: npm install -g npm@11.21.3 --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: packages
       - name: Publish packages whose version is new
         # One failed publish doesn't stop the others; the step fails at the end.
         run: |
@@ -53,7 +66,7 @@ jobs:
             version=$(node -p "require('./$dir/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then
               echo "$name@$version is already on npm"
-            elif ! (cd "$dir" && npm publish); then
+            elif ! (cd "$dir" && npm publish --ignore-scripts); then
               failed="$failed $name@$version"
             fi
           done
