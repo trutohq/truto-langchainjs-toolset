@@ -1,6 +1,6 @@
 # Truto Toolset for LangChain.js
 
-A powerful toolset for integrating Truto's Proxy APIs with Langchain.js applications. This package provides all the Proxy APIs configured to be used as a tool on Truto as tools to Langchain. Read more about configuring tools on Truto [here](https://truto.one/docs/guides/tools/overview).
+A powerful toolset for integrating Truto's Proxy APIs with Langchain.js applications. This package provides all the Proxy APIs configured to be used as a tool on Truto as tools to Langchain, and tools for Truto's unified APIs (see [getUnifiedTools](#getunifiedtools)). Read more about configuring tools on Truto [here](https://truto.one/docs/guides/tools/overview).
 
 ![tool_calling](https://github.com/user-attachments/assets/929974df-20b3-4fbc-917c-cf7c0254fc49)
 
@@ -148,6 +148,54 @@ Returns a promise that resolves to an object containing all available tools for 
 
 A promise that resolves to a Record<string, Tool> where each key is the tool name and the value is a Langchain.js Tool instance.
 
+### getUnifiedTools
+
+```typescript
+getUnifiedTools(
+  integratedAccountId: string,
+  config: {
+    truto: {
+      baseUrl?: string;
+      token: string;
+    };
+    unifiedModel?: string;
+    tools?: UnifiedToolName[];
+  }
+): Promise<Record<string, Tool>>
+```
+
+Returns tools for Truto's unified APIs on one connected account. Records come back in Truto's unified shape, so the same tools work for every app in a category, for example every CRM.
+
+By default you get only the read tools, `list_unified_records` and `get_unified_record`. Ask for `create_unified_record`, `update_unified_record`, `delete_unified_record` or `run_unified_method` by name in `tools` when the agent should change data.
+
+```typescript
+import { getUnifiedTools } from '@truto/langchain-toolset';
+
+const tools = await getUnifiedTools(INTEGRATED_ACCOUNT_ID, {
+  truto: { token: process.env.TRUTO_API_TOKEN as string },
+  unifiedModel: 'crm', // optional: the model then only picks the resource, e.g. contacts
+});
+// tools.list_unified_records, tools.get_unified_record
+
+// To let the agent create and update records too:
+const writeTools = await getUnifiedTools(INTEGRATED_ACCOUNT_ID, {
+  truto: { token: process.env.TRUTO_API_TOKEN as string },
+  tools: ['list_unified_records', 'get_unified_record', 'create_unified_record', 'update_unified_record'],
+});
+```
+
+#### Parameters
+
+- `integratedAccountId` (string): The connected account every call goes to. The model can't change it.
+- `config` (object): Configuration object
+  - `truto` (object): Truto API configuration
+    - `baseUrl` (string, optional): Custom base URL for the Truto API
+    - `token` (string): Truto API token
+  - `unifiedModel` (string, optional): Pins the unified model, such as `crm` or `ticketing`. Without it, the model passes the unified model on each call.
+  - `tools` (array, optional): The tools to give, from `UNIFIED_TOOL_NAMES`. `['list_unified_records', 'get_unified_record']` when left out. `run_unified_method` runs custom methods, which can write, so treat it as a write tool.
+
+The tools call Truto's [Platform MCP server](https://truto.one/docs/guides/assistant/platform-mcp-server), so the token needs the `platform:operate` scope. API tokens have it.
+
 ## Running Examples
 
 The repository includes example code in the `examples` directory. To run the examples:
@@ -191,6 +239,12 @@ To run type checking:
 
 ```bash
 yarn check
+```
+
+To run the tests (they need [Bun](https://bun.sh) and make no network calls):
+
+```bash
+yarn test
 ```
 
 ## License

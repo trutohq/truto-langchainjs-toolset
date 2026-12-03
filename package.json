@@ -4,8 +4,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.1.9",
-  "description": "LangChain.js tools for Truto: give an AI agent tools over your customers' connected SaaS accounts through Truto's Proxy APIs.",
+  "version": "0.2.0",
+  "description": "LangChain.js tools for Truto: give an AI agent tools over your customers' connected SaaS accounts through Truto's Proxy and unified APIs.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trutohq/truto-langchainjs-toolset.git"
@@ -70,6 +70,7 @@
     "dev": "parcel watch",
     "build": "rm -rf dist && parcel build",
     "check": "tsc --noEmit",
+    "test": "bun test",
     "prepublishOnly": "yarn build"
   },
   "resolutions": {
