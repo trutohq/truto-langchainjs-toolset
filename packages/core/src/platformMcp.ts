@@ -130,7 +130,9 @@ export function createPlatformMcpClient(
       }
       throw error
     }
-    if (message?.error) {
+    // Only a JSON-RPC error object. A rejected token gets an OAuth-style body
+    // whose `error` is a string; that falls through to the HTTP status.
+    if (message?.error && typeof message.error === 'object') {
       throw new PlatformMcpError(
         `Platform MCP ${method} failed: ${errorText(message.error.message)}`,
         message.error.code,

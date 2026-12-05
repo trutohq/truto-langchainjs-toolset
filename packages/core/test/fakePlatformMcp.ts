@@ -99,8 +99,18 @@ export function createFakePlatformMcp() {
         ...(isError ? { isError } : {}),
       })
 
+    // What Truto sends for a token it rejects: an OAuth-style body, where
+    // `error` is a string, not a JSON-RPC error object.
     if (headers.authorization !== `Bearer ${TOKEN}`) {
-      return new Response('Unauthorized', { status: 401 })
+      return respond(
+        {
+          error: 'invalid_token',
+          error_description:
+            'Authenticate with OAuth, a Truto API token, or a dashboard session.',
+        },
+        401,
+        false
+      )
     }
     if (mode === 'html500') {
       return new Response('<html>gateway error</html>', { status: 502 })
