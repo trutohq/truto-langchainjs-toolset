@@ -90,6 +90,7 @@
     "svgo": "2.8.4",
     "@parcel/reporter-dev-server": "2.16.4",
     "zod": "npm:zod@4.6.6",
-    "cross-spawn": "7.1.0"
+    "cross-spawn": "7.1.2",
+    "flat-cache": "4.0.1"
   }
 }
