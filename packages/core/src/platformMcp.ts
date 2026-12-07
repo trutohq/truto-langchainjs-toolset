@@ -67,10 +67,11 @@ export type PlatformMcpClient = {
 export function createPlatformMcpClient(
   config: PlatformMcpConfig
 ): PlatformMcpClient {
-  const url = `${(config.baseUrl || DEFAULT_BASE_URL).replace(
-    /\/+$/,
-    ''
-  )}/platform/mcp`
+  // Trim trailing slashes without a regex: `/\/+$/` backtracks on a long run
+  // of slashes.
+  let base = config.baseUrl || DEFAULT_BASE_URL
+  while (base.endsWith('/')) base = base.slice(0, -1)
+  const url = `${base}/platform/mcp`
   const fetchFn = config.fetch ?? fetch
   if (INVALID_HEADER_CHARS.test(config.token)) {
     throw new PlatformMcpError(

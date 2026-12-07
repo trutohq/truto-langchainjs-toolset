@@ -244,6 +244,11 @@ describe('requests', () => {
     expect(server.seen[0].url).toBe('https://api.truto.one/platform/mcp')
   })
 
+  test('trailing slashes on the base URL are trimmed', async () => {
+    await load({ truto: { token: TOKEN, baseUrl: `${BASE_URL}///` } })
+    expect(server.seen[0].url).toBe(`${BASE_URL}/platform/mcp`)
+  })
+
   test('a rejected token fails at setup without echoing it', async () => {
     const error = await load({
       truto: { token: 'wrong-token', baseUrl: BASE_URL },
