@@ -8,14 +8,17 @@ A powerful toolset for integrating Truto's Proxy APIs with Langchain.js applicat
 ## Installation
 
 ```bash
-npm install @truto/langchain-toolset
+npm install @truto/langchain-toolset @langchain/core langchain
 # or
-yarn add @truto/langchain-toolset
+yarn add @truto/langchain-toolset @langchain/core langchain
 ```
+
+The toolset works with LangChain.js 1.x. It uses your app's own copy of `@langchain/core` (a peer dependency), so the tools and your agent share one copy. For LangChain.js 0.3, use version 0.1.x of the toolset.
 
 ## Prerequisites
 
 - Node.js 22.12 or later, with any package manager (npm, Yarn, pnpm or Bun)
+- LangChain.js 1.x (`langchain` and `@langchain/core`)
 - A Truto API token
 - To run the examples only: [Bun](https://bun.sh) and an OpenAI API key
 
@@ -33,21 +36,14 @@ TRUTO_API_BASE_URL=your_truto_api_base_url
 
 ## Usage
 
-Here's a complete example showing how to use the toolset with Langchain.js, including handling multiple tool executions:
+Here's a complete example that gives the Truto tools to a LangChain.js agent made with `createAgent`. The agent calls the tools it needs, as many times as it needs, and then answers.
 
 To create or modify tools, please refer this [Truto guide](https://truto.one/docs/guides/tools/overview).
 
 ```typescript
 import { ChatOpenAI } from '@langchain/openai';
-import { HumanMessage, SystemMessage } from '@langchain/core/messages';
-import { isEmpty, values } from 'lodash-es';
-import { ToolCall } from '@langchain/core/dist/messages/tool';
+import { createAgent } from 'langchain';
 import { getTools } from '@truto/langchain-toolset';
-
-// Initialize the LLM
-const llm = new ChatOpenAI({
-  model: 'o3-mini',
-});
 
 const INTEGRATED_ACCOUNT_ID = 'your_account_id';
 
@@ -62,55 +58,24 @@ async function main() {
     methods: ['list', 'get', 'create', 'update', 'delete', 'read', 'write', 'custom', 'your_custom_method_name']
   });
 
-  // Bind tools to the LLM
-  const llmWithTools = llm.bindTools(values(tools));
+  const agent = createAgent({
+    model: new ChatOpenAI({ model: 'o3-mini' }),
+    tools: Object.values(tools),
+    systemPrompt:
+      'You are an assistant who uses the available tools to give the user an answer. Make sure you respect the arguments required for a tool call, use them to filter down the results wherever necessary. All the tools return a JSON string response, so parse the output correctly and use them in the arguments.',
+  });
 
-  // Create your messages
-  const messages = [
-    new SystemMessage(
-      'You are an assistant who uses the available tools to give the user an answer. Make sure you respect the arguments required for a tool call, use them to filter down the results wherever necessary. All the tools return a JSON string response, so parse the output correctly and use them in the arguments.'
-    ),
-    new HumanMessage('Your question here'),
-  ];
+  const { messages } = await agent.invoke({
+    messages: [{ role: 'user', content: 'Your question here' }],
+  });
 
-  let toolCalls: ToolCall[] = [];
-  do {
-    // Execute any pending tool calls
-    for (const toolCall of toolCalls) {
-      const toolResponse = await tools[toolCall.name].invoke(toolCall);
-      console.log('\n===================\n');
-      console.log(
-        'Called tool',
-        toolCall.name,
-        toolCall.args,
-        toolResponse.content
-      );
-      messages.push(toolResponse);
-    }
-
-    // Get the next AI response
-    const aiMessage = await llmWithTools.invoke(messages);
-    messages.push(aiMessage);
-
-    // Check if there are more tool calls to execute
-    if (isEmpty(aiMessage.tool_calls)) {
-      console.log('\n\n===================\n\n');
-      console.log(aiMessage.content);
-      break;
-    }
-    toolCalls = aiMessage.tool_calls || [];
-  } while (!isEmpty(toolCalls));
+  console.log(messages[messages.length - 1].text);
 }
 
 main();
 ```
 
-This example demonstrates:
-- How to initialize the tools with Truto credentials
-- How to bind tools to a Langchain.js LLM
-- How to handle multiple tool calls in sequence
-- How to process tool responses and continue the conversation
-- How to properly handle the conversation flow until all tool calls are complete
+Each tool is a LangChain.js `DynamicStructuredTool`, so you can also bind the tools to a chat model yourself with `bindTools` and run the tool calls in your own loop.
 
 ## API Reference
 
@@ -171,11 +136,7 @@ bun install
 bun run examples/index.ts
 ```
 
-The example demonstrates how to:
-- Initialize the tools with Truto credentials
-- Bind tools to a Langchain.js LLM
-- Make tool calls and handle responses
-- Process multi-turn conversations with tool usage
+The example gets the tools for a connected account, gives them to an agent made with `createAgent`, and prints the tools the agent called and its answer.
 
 ## Development
 
@@ -190,7 +151,15 @@ yarn build
 To run type checking:
 
 ```bash
-yarn check
+yarn run check
+```
+
+(`yarn check` without `run` starts Yarn's own lockfile check instead.)
+
+To run the tests (they use [Bun](https://bun.sh)):
+
+```bash
+yarn test
 ```
 
 ## License
