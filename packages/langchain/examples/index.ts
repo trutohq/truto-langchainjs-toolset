@@ -1,7 +1,11 @@
 import { ChatOpenAI } from '@langchain/openai'
-import { HumanMessage, SystemMessage } from '@langchain/core/messages'
+import {
+  type BaseMessage,
+  HumanMessage,
+  SystemMessage,
+} from '@langchain/core/messages'
 import { isEmpty, values } from 'lodash-es'
-import { ToolCall } from '@langchain/core/dist/messages/tool'
+import type { ToolCall } from '@langchain/core/messages/tool'
 import { getTools } from '../src'
 import ora from 'ora'
 
@@ -32,7 +36,7 @@ async function main() {
 
   const llmWithTools = llm.bindTools(values(tools))
 
-  const messages = [
+  const messages: BaseMessage[] = [
     new SystemMessage(
       'You are an assistant who uses the available tools to give the user an answer. Make sure you respect the arguments required for a tool call, use them to filter down the results wherever necessary. All the tools return a JSON string response, so parse the output correctly and use them in the arguments.'
     ),

@@ -47,12 +47,15 @@
   "type": "module",
   "license": "MIT",
   "dependencies": {
-    "@langchain/core": "0.3.80",
     "@truto/truto-ts-sdk": "2.3.0",
     "lodash-es": "4.18.1"
   },
+  "peerDependencies": {
+    "@langchain/core": "^1.0.0"
+  },
   "devDependencies": {
-    "@langchain/openai": "0.4.4",
+    "@langchain/core": "1.5.2",
+    "@langchain/openai": "1.8.6",
     "ora": "8.2.0"
   },
   "scripts": {

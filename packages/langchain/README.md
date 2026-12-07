@@ -8,10 +8,12 @@ A powerful toolset for integrating Truto's Proxy APIs with Langchain.js applicat
 ## Installation
 
 ```bash
-npm install @truto/langchain-toolset
+npm install @truto/langchain-toolset @langchain/core
 # or
-yarn add @truto/langchain-toolset
+yarn add @truto/langchain-toolset @langchain/core
 ```
+
+`@langchain/core` 1.x is a peer dependency, so the tools use the same copy as the rest of your LangChain app.
 
 ## Prerequisites
 
@@ -39,9 +41,13 @@ To create or modify tools, please refer this [Truto guide](https://truto.one/doc
 
 ```typescript
 import { ChatOpenAI } from '@langchain/openai';
-import { HumanMessage, SystemMessage } from '@langchain/core/messages';
+import {
+  type BaseMessage,
+  HumanMessage,
+  SystemMessage,
+} from '@langchain/core/messages';
 import { isEmpty, values } from 'lodash-es';
-import { ToolCall } from '@langchain/core/dist/messages/tool';
+import type { ToolCall } from '@langchain/core/messages/tool';
 import { getTools } from '@truto/langchain-toolset';
 
 // Initialize the LLM
@@ -66,7 +72,7 @@ async function main() {
   const llmWithTools = llm.bindTools(values(tools));
 
   // Create your messages
-  const messages = [
+  const messages: BaseMessage[] = [
     new SystemMessage(
       'You are an assistant who uses the available tools to give the user an answer. Make sure you respect the arguments required for a tool call, use them to filter down the results wherever necessary. All the tools return a JSON string response, so parse the output correctly and use them in the arguments.'
     ),
