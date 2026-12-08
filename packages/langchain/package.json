@@ -4,7 +4,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "LangChain.js tools for Truto: give an AI agent tools over your customers' connected SaaS accounts through Truto's Proxy and unified APIs.",
   "repository": {
     "type": "git",
