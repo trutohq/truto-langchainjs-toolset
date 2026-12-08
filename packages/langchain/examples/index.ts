@@ -1,11 +1,6 @@
 import { ChatOpenAI } from '@langchain/openai'
-import {
-  type BaseMessage,
-  HumanMessage,
-  SystemMessage,
-} from '@langchain/core/messages'
-import { isEmpty, values } from 'lodash-es'
-import type { ToolCall } from '@langchain/core/messages/tool'
+import { createAgent } from 'langchain'
+import { values } from 'lodash-es'
 import { getTools } from '../src'
 import ora from 'ora'
 
@@ -34,37 +29,27 @@ async function main() {
     },
   })
 
-  const llmWithTools = llm.bindTools(values(tools))
+  const agent = createAgent({
+    model: llm,
+    tools: values(tools),
+    systemPrompt:
+      'You are an assistant who uses the available tools to give the user an answer. Make sure you respect the arguments required for a tool call, use them to filter down the results wherever necessary. All the tools return a JSON string response, so parse the output correctly and use them in the arguments.',
+  })
 
-  const messages: BaseMessage[] = [
-    new SystemMessage(
-      'You are an assistant who uses the available tools to give the user an answer. Make sure you respect the arguments required for a tool call, use them to filter down the results wherever necessary. All the tools return a JSON string response, so parse the output correctly and use them in the arguments.'
-    ),
-    new HumanMessage(HUMAN_PROMPT),
-  ]
+  spinner.start('Thinking...')
 
-  let toolCalls: ToolCall[] = []
+  // The agent calls the tools it needs, as many times as it needs, then answers
+  const { messages } = await agent.invoke({
+    messages: [{ role: 'user', content: HUMAN_PROMPT }],
+  })
 
-  do {
-    for (const toolCall of toolCalls) {
-      spinner.start(`Calling tool ${toolCall.name}`)
-      const toolResponse = await tools[toolCall.name].invoke(toolCall)
-      spinner.succeed(`Tool ${toolCall.name} called successfully`)
-      messages.push(toolResponse)
+  for (const message of messages) {
+    if (message.type === 'tool') {
+      spinner.succeed(`Called tool ${message.name}`)
     }
+  }
 
-    spinner.start('Thinking...')
-
-    const aiMessage = await llmWithTools.invoke(messages)
-    messages.push(aiMessage)
-
-    if (isEmpty(aiMessage.tool_calls)) {
-      spinner.succeed('Answer: ' + aiMessage.content.toString())
-      break
-    }
-
-    toolCalls = aiMessage.tool_calls || []
-  } while (!isEmpty(toolCalls))
+  spinner.succeed('Answer: ' + messages[messages.length - 1].text)
 }
 
 main()
