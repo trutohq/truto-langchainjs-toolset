@@ -1,6 +1,8 @@
+import { describe, expect, test } from 'bun:test'
 // The shared core: which tools, the pinned account, results and requests.
 // Each framework package tests its own wiring on top of this.
 import {
+  createPlatformMcpClient,
   loadUnifiedTools,
   UNIFIED_TOOL_NAMES,
   type UnifiedTool,
@@ -196,13 +198,48 @@ describe('hostile or broken responses', () => {
 
   test('an event stream that stays open is read up to the answer', async () => {
     const list = byName(await load(), 'list_unified_records')
-    const output = await list.run({ unified_model: 'crm', resource: 'openstream' })
+    const output = await list.run({
+      unified_model: 'crm',
+      resource: 'openstream',
+    })
     expect(JSON.parse(output)).toEqual({ result: [] })
   })
 
-  test('every request can time out', async () => {
-    await listContacts()
-    expect(server.seen[1].init.signal).toBeInstanceOf(AbortSignal)
+  test('a request whose body never ends times out', async () => {
+    // Answers at once, then never finishes the body. Like a real fetch, the
+    // body fails only when the request's signal aborts.
+    const stalled = async (_url: string, init: RequestInit) =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            init.signal?.addEventListener('abort', () =>
+              controller.error(init.signal?.reason)
+            )
+          },
+        }),
+        { headers: { 'content-type': 'application/json' } }
+      )
+    const client = createPlatformMcpClient({
+      token: TOKEN,
+      baseUrl: BASE_URL,
+      clientName: CLIENT.name,
+      clientVersion: CLIENT.version,
+      fetch: stalled as unknown as typeof fetch,
+      timeoutMs: 50,
+    })
+    // Without a timeout the call would wait forever; fail after a second.
+    let guard: ReturnType<typeof setTimeout> | undefined
+    const outcome = await Promise.race([
+      client.listTools().then(
+        () => 'answered',
+        (error: Error) => error.message
+      ),
+      new Promise(resolve => {
+        guard = setTimeout(() => resolve('still waiting'), 1_000)
+      }),
+    ])
+    clearTimeout(guard)
+    expect(outcome).toBe('Platform MCP tools/list timed out after 0.05 seconds')
   })
 
   test('a token with a line break fails at setup without printing it', async () => {

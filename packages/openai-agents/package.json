@@ -44,7 +44,7 @@
     "node": ">=22.12"
   },
   "peerDependencies": {
-    "@openai/agents": "^0.23.1"
+    "@openai/agents": ">=0.23.1 <1"
   },
   "devDependencies": {
     "@openai/agents": "0.23.1",

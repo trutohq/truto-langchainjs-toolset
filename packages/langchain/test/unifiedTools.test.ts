@@ -1,3 +1,4 @@
+import { expect, test } from 'bun:test'
 // LangChain wiring on top of the core (packages/core/test covers the rest).
 import { convertToOpenAITool } from '@langchain/core/utils/function_calling'
 import {

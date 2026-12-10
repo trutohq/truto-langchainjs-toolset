@@ -46,6 +46,9 @@ export type PlatformMcpConfig = {
   clientName: string
   clientVersion: string
   fetch?: typeof fetch
+  // Milliseconds before a request is dropped. Only the tests change it; the
+  // framework packages don't pass it on.
+  timeoutMs?: number
 }
 
 export class PlatformMcpError extends Error {
@@ -73,6 +76,7 @@ export function createPlatformMcpClient(
   while (base.endsWith('/')) base = base.slice(0, -1)
   const url = `${base}/platform/mcp`
   const fetchFn = config.fetch ?? fetch
+  const timeoutMs = config.timeoutMs ?? REQUEST_TIMEOUT_MS
   if (INVALID_HEADER_CHARS.test(config.token)) {
     throw new PlatformMcpError(
       'The Truto API token contains a line break or another control character'
@@ -97,7 +101,7 @@ export function createPlatformMcpClient(
     }
     if (name !== undefined) headers['Mcp-Name'] = name
     const id = nextId++
-    const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    const signal = AbortSignal.timeout(timeoutMs)
     let message: any
     let res: Response
     try {
@@ -124,9 +128,7 @@ export function createPlatformMcpClient(
     } catch (error) {
       if (signal.aborted) {
         throw new PlatformMcpError(
-          `Platform MCP ${method} timed out after ${
-            REQUEST_TIMEOUT_MS / 1000
-          } seconds`
+          `Platform MCP ${method} timed out after ${timeoutMs / 1000} seconds`
         )
       }
       throw error

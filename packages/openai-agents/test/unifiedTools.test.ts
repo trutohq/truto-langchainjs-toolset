@@ -1,3 +1,4 @@
+import { expect, test } from 'bun:test'
 // OpenAI Agents SDK wiring on top of the core (packages/core/test covers the
 // rest). `invoke` is how the SDK runs a tool: it gets the model's arguments
 // as a JSON string.

@@ -38,7 +38,7 @@ const tools = await getUnifiedTools(INTEGRATED_ACCOUNT_ID, {
 })
 ```
 
-`getUnifiedTools` returns an array of function tools for an agent's `tools`. They use non-strict schemas, because Truto's tools have optional fields. Works with `@openai/agents` 0.23.
+`getUnifiedTools` returns an array of function tools for an agent's `tools`. They use non-strict schemas, because Truto's tools have optional fields. Tested with `@openai/agents` 0.23. The peer range also allows later 0.x releases.
 
 ## Parameters
 

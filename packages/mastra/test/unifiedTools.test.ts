@@ -1,3 +1,4 @@
+import { expect, test } from 'bun:test'
 // Mastra wiring on top of the core (packages/core/test covers the rest).
 // `execute` is the tool's public entry point: Mastra checks the input
 // against the schema there before running it.
@@ -47,15 +48,15 @@ test('calls the pinned account', async () => {
 
 test('an account the model sends never reaches Truto', async () => {
   const tools = await getUnifiedTools(ACCOUNT, config)
+  // The schema allows no other fields, so Mastra refuses the input before
+  // the tool runs. The core tests cover the pin itself.
   const output = await run(tools.list_unified_records, {
     ...contacts,
     integrated_account_id: OTHER_ACCOUNT,
   })
-  const calls = server.seen.filter(r => r.body.method === 'tools/call')
-  expect(
-    calls.every(r => r.body.params.arguments.integrated_account_id === ACCOUNT)
-  ).toBe(true)
-  expect(JSON.stringify(output)).not.toContain(`"account":"${OTHER_ACCOUNT}"`)
+  expect(output.error).toBe(true)
+  expect(output.message).toContain('additional')
+  expect(server.seen.map(r => r.body.method)).toEqual(['tools/list'])
 })
 
 test('a failed request comes back as text', async () => {

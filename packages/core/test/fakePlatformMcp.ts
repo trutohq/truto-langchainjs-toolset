@@ -3,6 +3,8 @@
 // MCP-Protocol-Version and Mcp-Method headers must match the body, and
 // tools/call must repeat the tool name in Mcp-Name.
 
+import { afterAll, beforeAll, beforeEach } from 'bun:test'
+
 export const TOKEN = 'test-token'
 
 export type SeenRequest = {
@@ -179,14 +181,20 @@ export function createFakePlatformMcp() {
       const encoder = new TextEncoder()
       const events = [
         { jsonrpc: '2.0', method: 'notifications/progress', params: {} },
-        { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: '{"result":[]}' }] } },
+        {
+          jsonrpc: '2.0',
+          id,
+          result: { content: [{ type: 'text', text: '{"result":[]}' }] },
+        },
       ]
       return new Response(
         new ReadableStream({
           start(controller) {
             for (const event of events) {
               controller.enqueue(
-                encoder.encode(`event: message\ndata: ${JSON.stringify(event)}\n\n`)
+                encoder.encode(
+                  `event: message\ndata: ${JSON.stringify(event)}\n\n`
+                )
               )
             }
           },

@@ -1,3 +1,4 @@
+import { expect, test } from 'bun:test'
 // Vercel AI SDK wiring on top of the core (packages/core/test covers the
 // rest). Tool calls go through generateText with a mock model, so the SDK
 // checks the input against the schema and runs the tool as it would live.
@@ -92,9 +93,8 @@ test('an account the model sends never reaches Truto', async () => {
     integrated_account_id: OTHER_ACCOUNT,
   })
   const calls = server.seen.filter(r => r.body.method === 'tools/call')
-  expect(
-    calls.every(r => r.body.params.arguments.integrated_account_id === ACCOUNT)
-  ).toBe(true)
+  expect(calls).toHaveLength(1)
+  expect(calls[0].body.params.arguments.integrated_account_id).toBe(ACCOUNT)
   expect(JSON.stringify(part)).not.toContain(`"account":"${OTHER_ACCOUNT}"`)
 })
 
