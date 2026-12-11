@@ -1,0 +1,57 @@
+{
+  "name": "@truto/openai-agents",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.1.0",
+  "description": "Truto's unified APIs as OpenAI Agents SDK tools.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trutohq/truto-langchainjs-toolset.git",
+    "directory": "packages/openai-agents"
+  },
+  "source": "src/index.ts",
+  "main": "dist/main.cjs",
+  "module": "dist/module.js",
+  "types": "dist/types.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types.d.ts",
+        "default": "./dist/module.js"
+      },
+      "require": {
+        "types": "./dist/types.d.cts",
+        "default": "./dist/main.cjs"
+      }
+    }
+  },
+  "targets": {
+    "main": {
+      "isLibrary": true
+    },
+    "module": {
+      "isLibrary": true
+    }
+  },
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "peerDependencies": {
+    "@openai/agents": ">=0.23.1 <1"
+  },
+  "devDependencies": {
+    "@openai/agents": "0.23.1",
+    "zod": "4.6.7"
+  },
+  "scripts": {
+    "build": "rm -rf dist && parcel build && cp dist/types.d.ts dist/types.d.cts",
+    "prepublishOnly": "yarn build"
+  }
+}

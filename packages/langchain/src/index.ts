@@ -146,6 +146,13 @@ export async function getTools(
   return tools
 }
 
+export {
+  getUnifiedTools,
+  UNIFIED_TOOL_NAMES,
+  type UnifiedToolName,
+  type UnifiedToolsConfig,
+} from './unified'
+
 // A binding of its own: when the default export is getTools itself, the
 // bundled type declarations lose the named getTools export.
 const getToolsDefault: typeof getTools = getTools

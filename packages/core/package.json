@@ -1,0 +1,7 @@
+{
+  "name": "@truto/agent-core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Shared Platform MCP client and unified tool definitions. Bundled into each package; not published."
+}
