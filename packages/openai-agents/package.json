@@ -5,7 +5,27 @@
     "access": "public"
   },
   "version": "0.1.0",
-  "description": "Truto's unified APIs as OpenAI Agents SDK tools.",
+  "description": "OpenAI Agents SDK tools for Truto: let an AI agent read and write your customers' CRM, HRIS, ATS, ticketing and accounting apps through Truto's unified APIs.",
+  "keywords": [
+    "truto",
+    "openai-agents",
+    "openai",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "ai-tools",
+    "tool-calling",
+    "llm",
+    "unified-api",
+    "integrations",
+    "oauth",
+    "crm",
+    "hris",
+    "ats",
+    "ticketing",
+    "accounting"
+  ],
+  "homepage": "https://github.com/trutohq/truto-langchainjs-toolset/tree/main/packages/openai-agents#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trutohq/truto-langchainjs-toolset.git",

@@ -1,6 +1,6 @@
 # Truto Toolset for LangChain.js
 
-A powerful toolset for integrating Truto's Proxy APIs with Langchain.js applications. This package provides all the Proxy APIs configured to be used as a tool on Truto as tools to Langchain, and tools for Truto's unified APIs (see [getUnifiedTools](#getunifiedtools)). Read more about configuring tools on Truto [here](https://truto.one/docs/guides/tools/overview).
+LangChain.js tools for Truto. Use it when a LangChain.js agent must read or write your customers' connected apps (CRM, HRIS, ATS, ticketing, accounting and 1,500+ more): it turns the Proxy API methods configured as tools on Truto, and Truto's unified APIs (see [getUnifiedTools](#getunifiedtools)), into LangChain tools for one connected account. Read more about configuring tools on Truto [here](https://truto.one/docs/guides/tools/overview).
 
 ![tool_calling](https://github.com/user-attachments/assets/929974df-20b3-4fbc-917c-cf7c0254fc49)
 

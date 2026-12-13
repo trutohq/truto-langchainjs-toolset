@@ -2,6 +2,28 @@
   "name": "truto-agent-toolkit",
   "private": true,
   "description": "Truto tools for AI agent frameworks: LangChain.js, Vercel AI SDK, Mastra and OpenAI Agents.",
+  "keywords": [
+    "truto",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "ai-tools",
+    "tool-calling",
+    "llm",
+    "unified-api",
+    "integrations",
+    "oauth",
+    "crm",
+    "hris",
+    "ats",
+    "ticketing",
+    "accounting",
+    "langchain",
+    "vercel-ai-sdk",
+    "mastra",
+    "openai-agents"
+  ],
+  "homepage": "https://github.com/trutohq/truto-langchainjs-toolset#readme",
   "workspaces": [
     "packages/*"
   ],
