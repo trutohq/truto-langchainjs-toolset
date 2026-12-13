@@ -1,6 +1,10 @@
 # Truto tools for AI agent frameworks
 
-Packages that give AI agents tools for Truto's unified APIs. One set of tools works for every app in a category: the same `list_unified_records` call lists contacts from whichever CRM your customer connected.
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/trutohq/truto-langchainjs-toolset) [![GitMCP](https://img.shields.io/endpoint?url=https://gitmcp.io/badge/trutohq/truto-langchainjs-toolset)](https://gitmcp.io/trutohq/truto-langchainjs-toolset)
+
+npm packages that give an AI agent built with LangChain.js, the Vercel AI SDK, Mastra or the OpenAI Agents SDK tools to read and write your customers' apps through [Truto](https://truto.one). Use them when your agent must work in the CRM, HRIS, ATS, ticketing or accounting app each customer connected. Coding agents: read [AGENTS.md](./AGENTS.md) first.
+
+One set of tools works for every app in a category: the same `list_unified_records` call lists contacts from whichever CRM your customer connected.
 
 | Package | Framework |
 | --- | --- |
