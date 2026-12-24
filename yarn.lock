@@ -142,13 +142,6 @@
   resolved "https://registry.yarnpkg.com/@humanwhocodes/object-schema/-/object-schema-2.0.3.tgz#4a2868d75d6d6963e423bcf90b7fd1be343409d3"
   integrity sha512-93zYdMES/c1D69yZiKDBj0V24vqNzB/koF26KPaagAfd3P/4gUlh3Dys5ogAK+Exi9QyzlD8x/08Zt7wIKcDcA==
 
-"@isaacs/fs-minipass@^4.0.0":
-  version "4.0.1"
-  resolved "https://registry.yarnpkg.com/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz#2d59ae3ab4b38fb4270bfa23d30f8e2e86c7fe32"
-  integrity sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==
-  dependencies:
-    minipass "^7.0.4"
-
 "@isaacs/ttlcache@^2.1.5":
   version "2.1.5"
   resolved "https://registry.yarnpkg.com/@isaacs/ttlcache/-/ttlcache-2.1.5.tgz#9972fc5e801698907feb0b112ea19d8ff7d7689d"
@@ -331,7 +324,7 @@
     "@lezer/lr" "^1.0.0"
     json5 "^2.2.1"
 
-"@modelcontextprotocol/client@^2.3.0":
+"@modelcontextprotocol/client@^2.4.0":
   version "2.4.0"
   resolved "https://registry.yarnpkg.com/@modelcontextprotocol/client/-/client-2.4.0.tgz#855e4dacf19c2a9db49bf55d332628c08d068b6d"
   integrity sha512-LgrD2OphHuG12vfKFKz6SOnq7bKHQmhGJIAYdD+MZBn2npHEyry6uD8zvktodtl5CQM85MO0anUyD9JwmUmxww==
@@ -402,45 +395,45 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@openai/agents-core@0.23.1":
-  version "0.23.1"
-  resolved "https://registry.yarnpkg.com/@openai/agents-core/-/agents-core-0.23.1.tgz#fd7b9c25bbebdfafc28cbc835f10a44149096266"
-  integrity sha512-6+vknPBGwIJ667IvQiArCMEXVvt7dMnOgeXt6uTfpHEhIQC2lWnZD04v6ucDopbiKRVDsa2L2N5Qf6y93DMXLQ==
+"@openai/agents-core@0.23.2":
+  version "0.23.2"
+  resolved "https://registry.yarnpkg.com/@openai/agents-core/-/agents-core-0.23.2.tgz#d2e22ef20e8730e03900d92fa19361fdc3b6c7c9"
+  integrity sha512-f4JeEOymIhCqhXm/QvuBSACGPL6Jt7KENuSv8qP/yz+OocNhn6gJvagaMk/E3zYMQZzYWMBnrg5OKpxavBJ9BQ==
   dependencies:
     "@standard-schema/spec" "^1.1.0"
     debug "^4.4.3"
-    openai "^7.56.0"
-    tar "7.5.22"
+    openai "^7.71.0"
+    tar "8.0.4"
   optionalDependencies:
-    "@modelcontextprotocol/client" "^2.3.0"
+    "@modelcontextprotocol/client" "^2.4.0"
 
-"@openai/agents-openai@0.23.1":
-  version "0.23.1"
-  resolved "https://registry.yarnpkg.com/@openai/agents-openai/-/agents-openai-0.23.1.tgz#6bbfabcb7b46c683344fa68d5289eab2be82622d"
-  integrity sha512-tmcsKxDjqC19WhlY1fpRwz63HHmoZwnOnZYHpK8h44uHpBrg7z9pggIIia0e+xkziY3adYNJAOMmQqK9+3WV2A==
+"@openai/agents-openai@0.23.2":
+  version "0.23.2"
+  resolved "https://registry.yarnpkg.com/@openai/agents-openai/-/agents-openai-0.23.2.tgz#d369df1f32cfc71e7e129a11897b687f6ed70c3f"
+  integrity sha512-O7FoOyMsFggCAoNYgv5+fOCEZPQJD0A6/gzqNQolfbu/riv6BqjpfMYNwhcprMccE7NLHD+8A+wvhjZfUTil6w==
   dependencies:
-    "@openai/agents-core" "0.23.1"
-    openai "^7.56.0"
+    "@openai/agents-core" "0.23.2"
+    openai "^7.71.0"
 
-"@openai/agents-realtime@0.23.1":
-  version "0.23.1"
-  resolved "https://registry.yarnpkg.com/@openai/agents-realtime/-/agents-realtime-0.23.1.tgz#d4cf9ee59688ca551d793650bc4d45b56581ecb3"
-  integrity sha512-eGTLbWTjfDM2hPHNNkmRBNxSzdWipibsthEXYyMN2+Ytd+OD28SrZApOpNFyZ9RycH54uSB5mJaUAJ72Um0uDA==
+"@openai/agents-realtime@0.23.2":
+  version "0.23.2"
+  resolved "https://registry.yarnpkg.com/@openai/agents-realtime/-/agents-realtime-0.23.2.tgz#b0b4038d5b9a72051f79ad8d72d4a3b8261d1ac9"
+  integrity sha512-bL0i0uz8wCj02SkVN71/dAVpIEYO656p9tywdGE/MY1MklUMNY9nFbtxikFNIGt1BOBl+k8HgfXhg2x44LX40Q==
   dependencies:
-    "@openai/agents-core" "0.23.1"
+    "@openai/agents-core" "0.23.2"
     "@types/ws" "^8.18.2"
-    openai "^7.56.0"
-    ws "^8.22.1"
+    openai "^7.71.0"
+    ws "^8.23.1"
 
-"@openai/agents@0.23.1":
-  version "0.23.1"
-  resolved "https://registry.yarnpkg.com/@openai/agents/-/agents-0.23.1.tgz#be1e5d64babd911e9b7273c36f46e307110b7099"
-  integrity sha512-Slxp9z3OOo70Q60hX1UtTSaCABDGfq5RjTwb0CyI/PgeJSLl3Z1iaFp8cinAIC4++S8cgr2AnSI8fQprgmiNyw==
+"@openai/agents@0.23.2":
+  version "0.23.2"
+  resolved "https://registry.yarnpkg.com/@openai/agents/-/agents-0.23.2.tgz#add2f1e84b4efd6c9b68075e58c94018d59c7bd8"
+  integrity sha512-Gb8Y8haQUWh3Ddz7UTGyHeaKoA8GRpVBIjjXooPCBmqXPpXW5za2hQCV/VqMv9hot0TMIC/7K3IEvFoPQTL+1A==
   dependencies:
-    "@openai/agents-core" "0.23.1"
-    "@openai/agents-openai" "0.23.1"
-    "@openai/agents-realtime" "0.23.1"
-    openai "^7.56.0"
+    "@openai/agents-core" "0.23.2"
+    "@openai/agents-openai" "0.23.2"
+    "@openai/agents-realtime" "0.23.2"
+    openai "^7.71.0"
 
 "@parcel/bundler-default@2.16.4":
   version "2.16.4"
@@ -1733,11 +1726,6 @@ chat@^4.44.0:
     remark-stringify "^11.0.0"
     remend "^1.2.1"
     unified "^11.0.5"
-
-chownr@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/chownr/-/chownr-3.0.0.tgz#9855e64ecd240a9cc4267ce8a4aa5d24a1da15e4"
-  integrity sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==
 
 chrome-trace-event@^1.0.2, chrome-trace-event@^1.0.3:
   version "1.0.4"
@@ -3215,18 +3203,6 @@ minimatch@3.1.5, minimatch@^3.0.5, minimatch@^3.1.2:
   dependencies:
     brace-expansion "^1.1.7"
 
-minipass@^7.0.4, minipass@^7.1.2:
-  version "7.1.3"
-  resolved "https://registry.yarnpkg.com/minipass/-/minipass-7.1.3.tgz#79389b4eb1bb2d003a9bba87d492f2bd37bdc65b"
-  integrity sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==
-
-minizlib@^3.1.0:
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/minizlib/-/minizlib-3.1.0.tgz#6ad76c3a8f10227c9b51d1c9ac8e30b27f5a251c"
-  integrity sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==
-  dependencies:
-    minipass "^7.1.2"
-
 ms@^2.1.3:
   version "2.1.3"
   resolved "https://registry.yarnpkg.com/ms/-/ms-2.1.3.tgz#574c8138ce1d2b5861f0b44579dbadd60c6615b2"
@@ -3329,15 +3305,10 @@ onetime@^7.0.0:
   dependencies:
     mimic-function "^5.0.0"
 
-openai@^7.47.0:
+openai@^7.47.0, openai@^7.71.0:
   version "7.71.0"
   resolved "https://registry.yarnpkg.com/openai/-/openai-7.71.0.tgz#abe77dfe237a6e4c32322a753a29a355b24972c2"
   integrity sha512-kvKhj1q0VhpW+hL4ABELLvOrneaWuBQ16gtj+BvjMwz7vSWneZIwoR1Dhah/eEM7wtt9UuoiD6+BoV3tJbG8CA==
-
-openai@^7.56.0:
-  version "7.68.0"
-  resolved "https://registry.yarnpkg.com/openai/-/openai-7.68.0.tgz#0c40b7c1f612d3bbeeb2419ef6e47840dd4990c7"
-  integrity sha512-39mz1phfi3O0VplxCnHXHnW7BE+yhcveF7RsLEn9s5zEXdhoknrxd56xErTNVj7NbBsuzPIM1YYCUY6zj+a8OQ==
 
 openapi-types@^12.1.3:
   version "12.1.3"
@@ -3803,16 +3774,10 @@ svgo@2.8.4:
     sax "^1.5.0"
     stable "^0.1.8"
 
-tar@7.5.22:
-  version "7.5.22"
-  resolved "https://registry.yarnpkg.com/tar/-/tar-7.5.22.tgz#a696f998136e71487dc3f869a85bba2c67971ba9"
-  integrity sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==
-  dependencies:
-    "@isaacs/fs-minipass" "^4.0.0"
-    chownr "^3.0.0"
-    minipass "^7.1.2"
-    minizlib "^3.1.0"
-    yallist "^5.0.0"
+tar@8.0.4:
+  version "8.0.4"
+  resolved "https://registry.yarnpkg.com/tar/-/tar-8.0.4.tgz#2b257ed0f3c2707ca3c46ee87c2348b7c68b8d83"
+  integrity sha512-efl2GHJOnqAV5jVrxbM8T3KrLyCAdcwtqF7tJOEJAe1S8rUJSkGrPu6nSZLJP6/KE7U2hDpMcktnKLx3iPwcZQ==
 
 term-size@^2.2.1:
   version "2.2.1"
@@ -4011,7 +3976,7 @@ word-wrap@^1.2.5, "word-wrap@npm:@aashutoshrathi/word-wrap@1.2.5":
   resolved "https://registry.yarnpkg.com/@aashutoshrathi/word-wrap/-/word-wrap-1.2.5.tgz#383aeebd5c176c320d6364fb869669559bbdbac9"
   integrity sha512-plhoNEfSVdHMKXQyAxvH0Zyv3/4NL8r6pwgMQdmHR2vBUXn2t74PN2pBRppqKUa6RMT0yldyvOHG5Dbjwy2mBQ==
 
-ws@^8.22.1, ws@^8.23.0:
+ws@^8.23.0, ws@^8.23.1:
   version "8.23.1"
   resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.1.tgz#7e32c1948f0a77872fa2fd0580970683986b5fdc"
   integrity sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==
@@ -4025,11 +3990,6 @@ yallist@^4.0.0:
   version "4.0.0"
   resolved "https://registry.yarnpkg.com/yallist/-/yallist-4.0.0.tgz#9bb92790d9c0effec63be73519e11a35019a3a72"
   integrity sha512-3wdGidZyq5PB084XLES5TpOSRA3wjXAlIWMhum2kRcv/41Sn2emQ0dycQW4uZXLejwKvg6EsvbdlVL+FYEct7A==
-
-yallist@^5.0.0:
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/yallist/-/yallist-5.0.0.tgz#00e2de443639ed0d78fd87de0d27469fbcffb533"
-  integrity sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==
 
 yaml@^2.9.1:
   version "2.9.1"
