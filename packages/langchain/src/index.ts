@@ -23,6 +23,8 @@ export async function getTools(
     truto: {
       baseUrl?: string
       token: string
+      /** Send every call once: the tools' reads and writes, and the loading of the tools. */
+      noRetry?: boolean
     }
   }
 ): Promise<Record<string, DynamicStructuredTool<Record<string, any>>>> {
@@ -32,6 +34,7 @@ export async function getTools(
     baseUrl: config.truto.baseUrl,
     token: config.truto.token,
     userAgentSuffix: USER_AGENT_SUFFIX,
+    noRetry: config.truto.noRetry,
   })
 
   const availableTools = await trutoApi.integratedAccount.tools(
