@@ -38,9 +38,9 @@
     },
     "packages/langchain": {
       "name": "@truto/langchain-toolset",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
-        "@truto/truto-ts-sdk": "2.3.0",
+        "@truto/truto-ts-sdk": "2.6.0",
         "lodash-es": "4.18.1",
       },
       "devDependencies": {
@@ -428,7 +428,7 @@
 
     "@truto/openai-agents": ["@truto/openai-agents@workspace:packages/openai-agents"],
 
-    "@truto/truto-ts-sdk": ["@truto/truto-ts-sdk@2.3.0", "", { "dependencies": { "lodash-es": "4.18.1", "p-queue": "9.1.0", "p-timeout": "7.0.1", "qs": "6.16.0" } }, "sha512-6Kd7FfbJ4OtS60UDC6lgcLBlpyiiB0rb7D2iL7Jsn2V9zuCUxRh1sXHkUF7ChiAypiNxK/rg6sqR/dGdj1UH3g=="],
+    "@truto/truto-ts-sdk": ["@truto/truto-ts-sdk@2.6.0", "", { "dependencies": { "lodash-es": "4.18.1", "p-queue": "9.1.0", "p-timeout": "7.0.1", "qs": "6.16.1" } }, "sha512-9TmEyDkRaH18YPtAiNH7meMO4+Cx365IV2M6ZEedljzFt9cjthbhA11xkjtRBz3Ceb+HMcuckUgD0y8JpdBltw=="],
 
     "@tsconfig/node10": ["@tsconfig/node10@1.0.11", "", {}, "sha512-DcRjDCujK/kCk/cUe8Xz8ZSpm8mS3mNNpta+jGCA6USEDfktlNvm1+IuZ9eTcDbNk41BHwpHHeW+N1lKCz4zOw=="],
 

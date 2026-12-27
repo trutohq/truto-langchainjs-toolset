@@ -88,6 +88,7 @@ getTools(
     truto: {
       baseUrl?: string;
       token: string;
+      noRetry?: boolean;
     };
     methods?: Array<'list' | 'get' | 'create' | 'update' | 'delete' | 'read' | 'write' | 'custom' | string>;
   }
@@ -103,6 +104,7 @@ Returns a promise that resolves to an object containing all available tools for 
   - `truto` (object): Truto API configuration
     - `baseUrl` (string, optional): Custom base URL for the Truto API
     - `token` (string): Truto API token
+    - `noRetry` (boolean, optional): Send every call once, the reads and the loading of the tools included. See [Retries and writes](#retries-and-writes)
   - `methods` (array, optional): Array of method names to filter tools by. Can include:
     - Standard CRUD operations: 'list', 'get', 'create', 'update', 'delete'
     - Permission-based methods: 'read', 'write'
@@ -112,6 +114,40 @@ Returns a promise that resolves to an object containing all available tools for 
 #### Returns
 
 A promise that resolves to a Record<string, Tool> where each key is the tool name and the value is a Langchain.js Tool instance.
+
+#### Retries and writes
+
+What a tool does after a failed call depends on the answer, and on whether the tool reads or writes. The methods `list`, `get` and `download` read. Every other method counts as a write: create, update, delete and all other custom methods, also one that only reads, such as a search.
+
+| Answer | Reads | Writes |
+| --- | --- | --- |
+| `429`, `425` | Repeated after `Retry-After`, or after 10 seconds when there is none | The same, with the limit below |
+| `409` | Repeated at once | Repeated at once |
+| `408`, `502`, `503`, `504`, a broken connection | Repeated after `Retry-After`, or after about 1 and 2 seconds | Not repeated: the record may already exist |
+| A timeout (30 seconds), any other error | Not repeated | Not repeated |
+
+A tool sends 3 requests at most for one call, the first one included.
+
+**What the model reads.** After a `408`, any `5xx`, a timeout or a broken connection, nobody knows whether a write went through. The same holds for an error body with `truto_write_result: unclear`, whatever its status; such a call is not repeated. The tool then returns the error with these two fields, so the model can look the record up first:
+
+```json
+{
+  "truto_write_result": "unclear",
+  "truto_write_message": "This write may have gone through, so the record may already exist. Check before you send it again."
+}
+```
+
+The error of a custom method that only reads can have them too.
+
+**The limit of a repeat after a `429` or `425`.** Some writes make several requests to the app. Such a call can get a `429` for a later request, after an earlier one already wrote. The whole call is then repeated, and its first part can be written twice. If that would do harm, set `noRetry: true`: every call is then sent once, the reads and the loading of the tools included.
+
+```typescript
+const tools = await getTools('<integrated_account_id>', {
+  truto: { token: process.env.TRUTO_API_TOKEN as string, noRetry: true },
+});
+```
+
+`noRetry` is for `getTools`. The tools of [getUnifiedTools](#getunifiedtools) send every call once.
 
 ### getUnifiedTools
 
